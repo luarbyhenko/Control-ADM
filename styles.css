@@ -1,0 +1,31 @@
+body {
+  font-family: 'Manrope', sans-serif;
+}
+
+.action-card:hover .icon-container {
+  transform: scale(1.1);
+  color: #275396;
+}
+
+
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.material-symbols-outlined{
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+
+/* Scroll fino (Presupuesto - panel derecho) */
+.breakdown-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.breakdown-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+.breakdown-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}

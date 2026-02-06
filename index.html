@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Tailwind config -->
+  <script src="./tailwind.config.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+
+  <!-- Custom CSS (tiny extras) -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display selection:bg-primary/30">
+  <section id="view-home">
+  <main class="flex-grow flex flex-col justify-center items-center px-6 py-12">
+    <div class="max-w-4xl w-full text-center mb-16">
+      <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight">
+        Bienvenido.
+      </h1>
+      <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium">
+        ¿Qué desea gestionar hoy?
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+      <button
+        id="btnNuevoCliente"
+        class="action-card group relative flex flex-col items-center p-12 rounded-xl bg-white dark:bg-[#0c1117] border border-slate-200 dark:border-white/10 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 text-center"
+        type="button"
+      >
+        <div class="icon-container mb-6 p-6 rounded-full bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-slate-500 transition-all duration-300">
+          <span class="material-symbols-outlined text-5xl">person_add</span>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Añadir nuevo cliente</h3>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          Registra los datos de un nuevo prospecto o cliente para iniciar el seguimiento comercial.
+        </p>
+        <div class="mt-8 flex items-center gap-2 font-bold text-primary
+            opacity-100 md:opacity-0 md:group-hover:opacity-100
+            transition-opacity">
+          Comenzar registro
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </button>
+
+      <button
+        id="btnCrearPresupuesto"
+        class="action-card group relative flex flex-col items-center p-12 rounded-xl bg-primary text-white border border-primary transition-all duration-300 hover:shadow-2xl hover:shadow-primary/30 text-center overflow-hidden"
+        type="button"
+      >
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+          <div
+            class="absolute inset-0"
+            style="background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 24px 24px;"
+          ></div>
+        </div>
+
+        <div class="icon-container mb-6 p-6 rounded-full bg-white/10 transition-all duration-300 relative z-10">
+          <span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1">calculate</span>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4 relative z-10">Crear presupuesto</h3>
+
+        <p class="text-white/80 leading-relaxed relative z-10">
+          Genera una nueva cotización detallada para un proyecto de construcción o remodelación.
+        </p>
+
+        <div class="mt-8 flex items-center gap-2 text-white font-bold opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity relative z-10">
+          Crear <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </button>
+    </div>
+  </main>
+  </section>
+
+  <footer class="w-full py-10 px-6 text-center border-t border-white/5 mt-auto">
+    <p class="text-slate-500 dark:text-slate-600 text-sm font-medium flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-base">copyright</span>
+      2026 Art'Dhome. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <div class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-primary/5 rounded-full blur-[100px]"></div>
+  </div>
+
+
+  <section id="view-nuevo-cliente" class="hidden">
+    <!-- Top Info Bar (Metadata) -->
+    <div class="w-full max-w-[800px] mt-12 px-6 mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">person_add</span>
+          <h1 class="text-2xl font-bold tracking-tight">Nuevo Registro de Cliente</h1>
+        </div>
+
+        <div class="flex gap-8 bg-white/5 dark:bg-slate-card/40 px-6 py-3 rounded-lg border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">ID de Cliente</span>
+            <span id="clienteId" class="text-sm font-mono text-primary font-bold">CLT-001</span>
+          </div>
+          <div class="flex flex-col border-l border-slate-700 pl-8">
+            <span class="text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">Fecha de Registro</span>
+            <span id="fechaRegistro" class="text-sm font-medium">--/--/----</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Card -->
+    <main class="w-full max-w-[800px] px-6 mb-12 mx-auto">
+      <div class="bg-white dark:bg-slate-card rounded-xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-700/50">
+        <!-- Card Header -->
+        <div class="p-8 border-b border-slate-200 dark:border-slate-700/50 bg-slate-50 dark:bg-slate-800/30">
+          <h2 class="text-lg font-semibold text-slate-800 dark:text-slate-100">Información General</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete los detalles técnicos para el alta en el sistema ERP.</p>
+        </div>
+
+        <!-- Form Content -->
+        <form id="formNuevoCliente" class="p-8 space-y-6">
+          <!-- Row 1: Name -->
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Nombre del Cliente / Razón Social</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-slate-400 text-sm">business</span>
+              </div>
+              <input id="nombre" required type="text"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                placeholder="Ingrese nombre completo o empresa"/>
+            </div>
+          </div>
+
+          <!-- Row 2: Address -->
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Dirección de Facturación</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-slate-400 text-sm">location_on</span>
+              </div>
+              <input id="direccion" required type="text"
+                class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                placeholder="Calle, número, ciudad y código postal"/>
+            </div>
+          </div>
+
+          <!-- Row 3: Phone & Email -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Teléfono de Contacto</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="material-symbols-outlined text-slate-400 text-sm">call</span>
+                </div>
+                <input id="telefono" required type="tel"
+                  class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                  placeholder="+1 000 000 0000"/>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-sm font-semibold text-slate-700 dark:text-slate-300">Correo Electrónico</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <span class="material-symbols-outlined text-slate-400 text-sm">mail</span>
+                </div>
+                <input id="correo" required type="email"
+                  class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-background-dark/50 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-600"
+                  placeholder="ejemplo@artdhome.com"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col-reverse md:flex-row justify-end gap-4 pt-8 mt-4 border-t border-slate-200 dark:border-slate-700/50">
+            <button id="btnCancelar" type="button"
+              class="px-8 py-3 rounded-lg text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors uppercase tracking-wider">
+              Cancelar
+            </button>
+
+            <button type="submit"
+              class="px-10 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 uppercase tracking-wider">
+              <span class="material-symbols-outlined text-base">save</span>
+              Guardar Cliente
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Footer interno opcional -->
+    <footer class="mt-auto py-8 w-full text-center">
+      <div class="max-w-[800px] mx-auto border-t border-slate-200 dark:border-slate-800 pt-6">
+        <p class="text-xs text-slate-500 dark:text-slate-500 font-medium tracking-wide">
+          © 2026 Art'Dhome. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Overlay de carga global -->
+  <div
+    id="loadingOverlay"
+    class="fixed inset-0 bg-black/40 hidden z-50 flex items-center justify-center"
+  >
+    <div class="bg-white dark:bg-slate-800 rounded-xl px-8 py-6 shadow-xl flex items-center gap-4">
+      <svg
+        class="animate-spin h-6 w-6 text-primary"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="opacity-25"
+          cx="12"
+          cy="12"
+          r="10"
+          stroke="currentColor"
+          stroke-width="4"
+        ></circle>
+        <path
+          class="opacity-75"
+          fill="currentColor"
+          d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+        ></path>
+      </svg>
+      <span class="font-semibold text-slate-700 dark:text-slate-200"><span id="loadingText">Procesando…</span></span>
+    </div>
+  </div>
+
+
+  <!-- ✅ VISTA PRESUPUESTO: ahora ocupa toda la altura y NO duplica footer -->
+  <section id="view-presupuesto" class="hidden min-h-screen flex flex-col">
+    <!-- Content (crece) -->
+    <main class="flex-1 max-w-[1400px] mx-auto w-full p-6 space-y-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 pt-4">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <button id="btnVolverPresupuesto" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 border border-border-dark hover:bg-border-dark transition-all font-semibold">
+              <span class="material-symbols-outlined text-xl">arrow_back</span> Volver
+            </button>
+
+            <div>
+              <h2 class="text-3xl font-black tracking-tight mb-1">Creador de Presupuesto</h2>
+              <p class="text-slate-400">
+                Configure la información detallada para generar una propuesta técnico-económica profesional.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6 py-3 px-4 bg-surface-dark border border-border-dark rounded-xl w-fit">
+            <div class="flex flex-col">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">ID de Presupuesto</span>
+              <span id="presupuestoId" class="text-sm font-mono font-bold text-primary">#PRE-2026-001</span>
+            </div>
+            <div class="w-px h-8 bg-border-dark"></div>
+            <div class="flex flex-col">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Fecha de Emisión</span>
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm text-slate-400">calendar_today</span>
+                <span id="presupuestoFecha" class="text-sm font-bold text-slate-200">24/05/2026</span>
+              </div>
+            </div>
+            <div class="w-px h-8 bg-border-dark"></div>
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-xs text-slate-500">lock</span>
+              <span class="text-[9px] font-bold text-slate-500 uppercase">Solo lectura</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-3">
+          <button id="btnGuardarPresupuesto" type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-dark border border-border-dark hover:bg-border-dark transition-all font-semibold">
+            <span class="material-symbols-outlined text-xl">save</span> Guardar
+          </button>
+
+          <button type="button"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary/90 transition-all font-bold text-white shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-xl">send</span> Presupuesto Aprobado
+          </button>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Left -->
+        <div class="lg:col-span-2 space-y-8">
+          <!-- Bloque 2 -->
+          <section class="bg-surface-dark border border-border-dark rounded-xl overflow-hidden shadow-sm">
+            <div class="px-6 py-4 border-b border-border-dark bg-white/5 flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-2xl">location_city</span>
+              <h3 class="font-bold text-lg uppercase tracking-wide">BLOQUE 2: Información de la Obra</h3>
+            </div>
+
+            <div class="p-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold text-slate-400 px-1 text-[11px] uppercase tracking-widest">Cliente</label>
+                  <div class="relative">
+                    <select id="selectClientePresupuesto" class="w-full bg-input-dark border-none rounded-lg p-3 text-white focus:ring-1 focus:ring-primary appearance-none cursor-pointer text-sm">
+                      <option disabled value="" selected>Seleccione un cliente...</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">expand_more</span>
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold text-slate-400 px-1 text-[11px] uppercase tracking-widest">Tipo de Obra / Categoría</label>
+                  <input id="tipoObraPresupuesto" class="w-full bg-input-dark border-none rounded-lg p-3 text-sm text-white focus:ring-1 focus:ring-primary placeholder:text-slate-600"
+                    placeholder="Ej: Residencial Unifamiliar..." type="text" />
+                </div>
+
+                <div class="space-y-2">
+                  <label class="text-sm font-semibold text-slate-400 px-1 text-[11px] uppercase tracking-widest">Ubicación del Proyecto</label>
+                  <input id="ubicacionPresupuesto" class="w-full bg-input-dark border-none rounded-lg p-3 text-sm text-white focus:ring-1 focus:ring-primary placeholder:text-slate-600"
+                    placeholder="Ej: Sector Norte, Lote 45" type="text" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bloque 3 -->
+          <section class="space-y-4">
+            <div class="flex items-center justify-between px-2">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">analytics</span>
+                <h3 class="font-bold text-lg uppercase tracking-wider text-slate-300">BLOQUE 3: Desglose de Presupuesto</h3>
+              </div>
+              <button id="btnAddEspecialidad" type="button"
+                class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/20 text-primary border border-primary/30 hover:bg-primary/30 transition-all font-bold text-sm">
+                <span class="material-symbols-outlined text-sm">add_circle</span> Añadir Especialidad
+              </button>
+            </div>
+
+            <!-- Contenedor dinámico -->
+            <div id="especialidadesContainer" class="space-y-4"></div>
+
+            <!-- ✅ Template con acordeón (contraer/expandir) -->
+            <template id="tplEspecialidad">
+  <div class="bg-surface-dark border border-border-dark rounded-xl overflow-hidden group especialidad-block" data-especialidad data-collapsed="false">
+    <!-- Header -->
+    <div class="p-4 px-6 bg-white/5 border-b border-border-dark flex items-center justify-between gap-3">
+      <div class="min-w-0 flex-1">
+        <!-- Visible only when collapsed -->
+        <p class="especialidadTituloCollapsed hidden text-sm font-black text-slate-200 truncate"></p>
+
+        <!-- Visible when expanded -->
+        <input
+          class="especialidadNombre input-nombre-especialidad bg-transparent border-b border-border-dark text-lg font-black w-full focus:ring-0 focus:border-primary p-0 pb-1 text-slate-100 placeholder:text-slate-600"
+          placeholder="Nombre de la Especialidad"
+          type="text"
+        />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" class="btnToggleEspecialidad p-2 rounded-lg hover:bg-border-dark transition-colors">
+          <span class="material-symbols-outlined iconToggle">expand_less</span>
+        </button>
+        <button type="button" class="btnEliminarEspecialidad p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-border-dark transition-colors">
+          <span class="material-symbols-outlined">delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Body (collapsible) -->
+    <div class="especialidadBody p-6 border-l-4 border-primary">
+      <div class="space-y-6">
+        <!-- 3 montos principales -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Mano de Obra</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">$</span>
+              <input class="input-monto w-full bg-input-dark border-none rounded-lg pl-8 p-3 text-sm focus:ring-1 focus:ring-primary"
+                     type="number" min="0" step="0.01" data-campo="Mano de Obra" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Materiales</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">$</span>
+              <input class="input-monto w-full bg-input-dark border-none rounded-lg pl-8 p-3 text-sm focus:ring-1 focus:ring-primary"
+                     type="number" min="0" step="0.01" data-campo="Materiales" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Equipo</label>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">$</span>
+              <input class="input-monto w-full bg-input-dark border-none rounded-lg pl-8 p-3 text-sm focus:ring-1 focus:ring-primary"
+                     type="number" min="0" step="0.01" data-campo="Equipo" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Otros dinámicos -->
+        <div class="pt-4 border-t border-border-dark/30">
+          <div class="flex items-center justify-between mb-3">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Otros</p>
+
+            <button type="button" class="btnAddOtro inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary/90">
+              <span class="material-symbols-outlined text-base">add</span> Añadir otro
+            </button>
+          </div>
+
+          <div class="otrosContainer space-y-3">
+            <div class="otroRow grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+              <div class="md:col-span-2 space-y-1.5">
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Nombre / Concepto</label>
+                <input class="input-otro-nombre w-full bg-input-dark border-none rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary"
+                       placeholder="Fletes, seguros..." type="text" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Monto</label>
+                  <button type="button" class="btnRemoveOtro p-1 rounded hover:bg-border-dark text-slate-500 hover:text-red-400">
+                    <span class="material-symbols-outlined text-base">remove</span>
+                  </button>
+                </div>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">$</span>
+                  <input class="input-monto w-full bg-input-dark border-none rounded-lg pl-8 p-3 text-sm focus:ring-1 focus:ring-primary"
+                         type="number" min="0" step="0.01" data-campo="Otros" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtotal -->
+        <div class="mt-2 flex justify-end items-center gap-4">
+          <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Subtotal Especialidad</span>
+          <span class="subtotal-especialidad-val text-2xl font-black text-white">$0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+          </section>
+        </div>
+
+        <!-- Right -->
+        <div class="lg:col-span-1">
+          <div class="sticky top-6 space-y-6">
+            <div class="bg-primary rounded-2xl p-6 text-white shadow-xl shadow-primary/30 relative overflow-hidden group">
+              <div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:bg-white/20 transition-all"></div>
+              <div class="relative z-10">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] opacity-80 mb-1">Total del Presupuesto</p>
+                <h4 id="totalPresupuesto" class="text-4xl font-black tracking-tighter mb-6">$0.00</h4>
+                <div id="resumenEspecialidades" class="space-y-3 max-h-[600px] overflow-y-auto pr-2 breakdown-scroll">
+                  <!-- aquí luego se listarán especialidades -->
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface-dark border border-border-dark rounded-xl p-4 space-y-3 shadow-lg">
+              <button type="button"
+                class="w-full flex items-center justify-center gap-2 py-3 rounded-lg border border-border-dark hover:bg-input-dark transition-all text-sm font-bold">
+                <span class="material-symbols-outlined text-lg">picture_as_pdf</span> Exportar PDF Profesional
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Historial (visual) -->
+      <section class="bg-surface-dark border border-border-dark rounded-xl overflow-hidden shadow-sm mt-12">
+        <div class="px-6 py-5 border-b border-border-dark bg-white/5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">history</span>
+            <h3 class="font-bold text-lg uppercase tracking-wider text-slate-300">BLOQUE 4: Historial de Presupuestos Recientes</h3>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="p-2 rounded-lg bg-input-dark border border-border-dark hover:bg-border-dark">
+              <span class="material-symbols-outlined text-sm">filter_alt</span>
+            </button>
+            <button type="button" class="p-2 rounded-lg bg-input-dark border border-border-dark hover:bg-border-dark">
+              <span class="material-symbols-outlined text-sm">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="bg-input-dark/50 text-slate-400 font-bold uppercase tracking-widest text-[10px]">
+              <th class="px-6 py-4">ID / Fecha</th>
+              <th class="px-6 py-4">Cliente</th>
+              <th class="px-6 py-4">Tipo de Obra</th>
+              <th class="px-6 py-4 text-right">Presupuesto Total</th>
+              <th class="px-6 py-4">Especialidades</th>
+              <th class="px-6 py-4 text-center">Estado</th>
+              <th class="px-6 py-4 text-right">Acciones</th>
+</tr>
+            </thead>
+            <tbody id="historialPresupuestosBody" class="divide-y divide-border-dark">
+              <!-- filas luego -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-6 py-4 bg-input-dark/30 border-t border-border-dark flex items-center justify-between">
+          <p class="text-xs text-slate-500">Mostrando 0 de 0 presupuestos guardados</p>
+          <div class="flex gap-2">
+            <button type="button" class="px-3 py-1 rounded border border-border-dark text-xs hover:bg-border-dark transition-colors disabled:opacity-30" disabled>Anterior</button>
+            <button type="button" class="px-3 py-1 rounded border border-border-dark text-xs hover:bg-border-dark transition-colors" disabled>Siguiente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ✅ Footer único para la vista Presupuesto (ya no se ve “duplicado”) -->
+    <footer class="mt-auto py-10 border-t border-border-dark px-6">
+      <div class="max-w-[1400px] mx-auto flex justify-center items-center text-slate-500 text-[11px] tracking-widest uppercase font-medium">
+        <p>© 2026 Art'Dhome. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+
